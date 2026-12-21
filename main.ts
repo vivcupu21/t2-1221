@@ -1,0 +1,5 @@
+let{readFileSync:a,globSync:b,writeFileSync:c}=require('fs')
+p=b`/input/*`[0],r=`${a(p)}`.split`\n`,k=x=>x.split`\t`[1].replace(/\d+/g,m=>m.padStart(99,0))
+r.pop()
+r.sort((x,y)=>(x=k(x),y=k(y),(x>y)-(x<y)))
+c(p.replace(/in/g,'out'),r.join`\n`+'\n')
